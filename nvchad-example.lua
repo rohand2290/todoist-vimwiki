@@ -15,10 +15,14 @@ return {
       -- Plugin configuration
       vim.g.todoist_vimwiki_enabled = 1
       
+      -- Set your Todoist API key
+      -- Get it from: https://todoist.com/app/settings/integrations
+      vim.g.todoist_vimwiki_api_key = "your-api-key-here"
+      
       -- Optional: Add custom keybindings
-      -- vim.keymap.set("n", "<leader>tw", function()
-      --   -- Your custom function here
-      -- end, { desc = "Todoist Vimwiki" })
+      vim.keymap.set("n", "<leader>tw", function()
+        vim.cmd("TodoistSync")
+      end, { desc = "Sync tasks to Todoist" })
     end,
   },
 }

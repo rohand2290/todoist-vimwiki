@@ -4,7 +4,8 @@ TODOIST-VIMWIKI                                    *todoist-vimwiki*
 
 DESCRIPTION~
 
-A Vim plugin for integrating Todoist with Vimwiki.
+A Neovim plugin (written in Lua) for integrating Todoist with Vimwiki.
+Syncs markdown task lists from date-named files to Todoist.
 
 INSTALLATION~
 
@@ -19,9 +20,36 @@ g:todoist_vimwiki_enabled                    *g:todoist_vimwiki_enabled*
     Enable or disable the plugin.
     Default: 1
 
+g:todoist_vimwiki_api_key                    *g:todoist_vimwiki_api_key*
+    Your Todoist API key. Get it from:
+    https://todoist.com/app/settings/integrations
+    Alternatively, set the TODOIST_API_KEY environment variable.
+
 USAGE~
 
-TODO: Add usage examples
+:TodoistSync                                              *:TodoistSync*
+    Sync markdown tasks from the current file to Todoist.
+    
+    Requirements:
+    - File must be named in format YEAR-MM-DD.md (e.g., 2024-01-15.md)
+    - File must contain markdown tasks in format: * [ ] task description
+    
+    The command will:
+    1. Parse the date from the filename
+    2. Extract all incomplete tasks (those with "* [ ]")
+    3. Create tasks in Todoist with due date set to the parsed date
+    
+    Example file (2024-01-15.md):
+    >
+        # 2024-01-15
+        
+        * [ ] Review project proposal
+        * [ ] Call client about requirements
+        * [x] Finish weekly report (won't sync - already completed)
+    <
+    
+    Running :TodoistSync will create two tasks in Todoist, both due on
+    2024-01-15.
 
 LICENSE~
 
