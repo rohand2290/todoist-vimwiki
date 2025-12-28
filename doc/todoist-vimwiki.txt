@@ -1,0 +1,31 @@
+*todoist-vimwiki.txt*  Plugin documentation
+
+TODOIST-VIMWIKI                                    *todoist-vimwiki*
+
+DESCRIPTION~
+
+A Vim plugin for integrating Todoist with Vimwiki.
+
+INSTALLATION~
+
+Using vim-plug:
+>
+    Plug 'your-username/todoist-vimwiki'
+<
+
+CONFIGURATION~
+
+g:todoist_vimwiki_enabled                    *g:todoist_vimwiki_enabled*
+    Enable or disable the plugin.
+    Default: 1
+
+USAGE~
+
+TODO: Add usage examples
+
+LICENSE~
+
+MIT License
+
+vim:tw=78:ts=8:ft=help:norl:
+
