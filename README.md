@@ -20,8 +20,12 @@ return {
     dir = "/Users/rohandeshpande/todoist-vimwiki",  -- Update this path to your actual plugin location
     name = "todoist-vimwiki",
     config = function()
-      -- Optional: Add any configuration here
-      vim.g.todoist_vimwiki_enabled = 1
+      -- Load and setup the plugin
+      local todoist = require("todoist.vimwiki")
+      todoist.setup({
+        enabled = true,
+        api_key = "your-api-key-here",  -- Get it from: https://todoist.com/app/settings/integrations
+      })
     end,
   },
 }

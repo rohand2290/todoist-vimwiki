@@ -12,12 +12,14 @@ return {
     -- cmd = "TodoistCommand",  -- Load when command is called
     
     config = function()
-      -- Plugin configuration
-      vim.g.todoist_vimwiki_enabled = 1
+      -- Load and setup the plugin
+      local todoist = require("todoist.vimwiki")
       
-      -- Set your Todoist API key
-      -- Get it from: https://todoist.com/app/settings/integrations
-      vim.g.todoist_vimwiki_api_key = "your-api-key-here"
+      -- Plugin configuration
+      todoist.setup({
+        enabled = true,
+        api_key = "your-api-key-here",  -- Get it from: https://todoist.com/app/settings/integrations
+      })
       
       -- Optional: Add custom keybindings
       vim.keymap.set("n", "<leader>tw", function()
